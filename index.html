@@ -1,14 +1,117 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
-</head>
-<body>
-  <h1>пр чушпан</h1>
-</body>
-</html>
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Магазин пр чушпан</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+   
+    <header class="top-bar">
+      <div class="search-box">
+        <input type="text" id="search" placeholder="Пошук товарів..." />
+        <button type="button" id="search-btn">⌕</button>
+      </div>
 
+      <button type="button" class="cart-btn" id="open-cart" title="Кошик">
+        🛒 <span id="cart-count">0</span>
+      </button>
+    </header>
+
+    <h1>Магазин пр чушпан</h1>
+
+    <ul id="products"></ul>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+      <div class="cart-header">
+        <h2>Кошик</h2>
+        <button type="button" class="close-cart" id="close-cart">✕</button>
+      </div>
+
+      <ul class="cart-items" id="cart-items"></ul>
+
+      <div class="cart-footer">
+        <div class="cart-total">
+          Разом: <span id="cart-total-price">0</span> ₴
+        </div>
+
+        <button type="button" class="checkout-btn" id="checkout-btn">
+          Оформити замовлення
+        </button>
+      </div>
+    </aside>
+
+    <div class="order-overlay" id="order-overlay">
+      <div class="order-modal">
+        <div class="order-header">
+          <h2>Оформлення замовлення</h2>
+
+          <button type="button" class="close-order" id="close-order">✕</button>
+        </div>
+
+        <form id="order-form">
+          <label for="customer-name">Ім'я</label>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="Введіть ваше ім'я"
+            required
+          />
+
+          <label for="customer-address">Адреса</label>
+          <input
+            type="text"
+            id="customer-address"
+            placeholder="Місто, вулиця, будинок"
+            required
+          />
+
+          <label for="customer-phone">Телефон</label>
+          <input
+            type="tel"
+            id="customer-phone"
+            placeholder="+380..."
+            required
+          />
+
+          <label for="post-number">Номер поштового відділення</label>
+          <input
+            type="number"
+            id="post-number"
+            placeholder="Наприклад, 5"
+            min="1"
+            step="1"
+            required
+          />
+
+          <label for="order-status">Статус замовлення</label>
+          <input
+            type="text"
+            id="order-status"
+            value="Нове замовлення"
+            readonly
+          />
+
+          <div class="order-products">
+            <h3>Ваше замовлення</h3>
+
+            <ul id="order-products-list"></ul>
+
+            <div class="order-sum">
+              <span>Разом:</span>
+              <span><span id="order-total">0</span> ₴</span>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-order">
+            Підтвердити замовлення
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
